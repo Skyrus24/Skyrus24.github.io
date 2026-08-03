@@ -71,13 +71,6 @@ h1 {
   margin: 0 auto 34px;
 }
 
-@media (max-width: 720px) {
-  .countdown {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-}
-
 .countdown-box {
   display: flex;
   flex-direction: column;
@@ -369,29 +362,19 @@ h1 {
 
 @media (max-width: 720px) {
   .countdown {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .event-card,
-  .info-card {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .event-content,
-  .gift-card p,
-  .confirm-card p {
-    text-align: center;
-  }
-
-  .event-meta {
+    display: flex;
+    flex-wrap: nowrap;
     justify-content: center;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
   }
-}
 
-@media (max-width: 720px) {
-  .countdown {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .countdown-box {
+    flex: 1 1 72px;
+    min-width: 72px;
   }
 
   .event-card,
