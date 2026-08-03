@@ -13,8 +13,8 @@ body {
 
 body {
   background-image: url('img/fondo.jpg');
-  background-position: top center;
   background-attachment: fixed;
+  
 }
 
 .invitation {
