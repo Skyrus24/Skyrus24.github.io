@@ -191,12 +191,20 @@ h1 {
 .section-icon {
   display: flex;
   justify-content: center;
-  margin: 12px 0 12px;
+  margin: 12px 0 8px;
 }
 
 .section-icon .icon-box {
   border: none;
   background: transparent;
+}
+
+.sport-text {
+  margin: 12px 0 18px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  line-height: 1.8;
+  color: #ffffff;
 }
 
 .event-content {
