@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación XV años</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="invitation">
+      <div class="overlay"></div>
+
+      <section class="top-block">
+        <p class="subtitle">Mis XV años</p>
+        <h1>Thamara</h1>
+
+        <div class="countdown">
+          <div class="countdown-box">
+            <span id="days">00</span>
+            <small>DÍAS</small>
+          </div>
+          <div class="countdown-box">
+            <span id="hours">00</span>
+            <small>HORAS</small>
+          </div>
+          <div class="countdown-box">
+            <span id="minutes">00</span>
+            <small>MINUTOS</small>
+          </div>
+          <div class="countdown-box">
+            <span id="seconds">00</span>
+            <small>SEGUNDOS</small>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          Hay momentos que se viven una sola vez
+          <br />y personas con quienes deseamos
+          <br />compartirlos para siempre.
+        </p>
+      </section>
+
+      <section class="parents-block">
+        <p>Con la bendición de Dios y el amor de mis Padres</p>
+        <h2>Ana Colmán</h2>
+        <h2>Cesar Duarte</h2>
+      </section>
+
+      <section class="invite-block">
+        <p>Tengo el honor de invitarte a mis XV años</p>
+      </section>
+
+      <section class="section-icon">
+        <div class="icon-box small">
+          <img src="img/iglesia.png" alt="Iglesia" />
+        </div>
+      </section>
+
+      <section class="event-card">
+        <div class="card-body">
+          <p class="event-title">Misa de Acción de Gracias</p>
+          <p class="event-subtitle">Parroquia Virgen del Carmen y Santa Lucía</p>
+          <div class="event-meta">
+            <span>MARTES</span>
+            <strong>18</strong>
+            <span>18:30H</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="middle-text">
+        Los momentos más felices se vuelven inolvidables cuando se comparten con
+        las personas que queremos.
+      </p>
+
+      <section class="section-icon">
+        <div class="icon-box small">
+          <img src="img/salud.png" alt="Brindis" />
+        </div>
+      </section>
+
+      <section class="event-card reception-card">
+        <div class="card-body">
+          <p class="event-title">Recepción</p>
+          <p class="event-subtitle">Salón de eventos “El Pedregal”</p>
+          <div class="event-meta">
+            <span>SÁBADO</span>
+            <strong>22</strong>
+            <span>21:00h</span>
+          </div>
+          <p class="dress-code">Sport Elegante</p>
+        </div>
+      </section>
+
+      <section class="info-card gift-card">
+        <button class="icon-button" id="giftButton" type="button" aria-label="Ver datos de regalo">
+          <div class="icon-box small">
+            <img src="img/regalo.png" alt="Regalo" />
+          </div>
+        </button>
+        <div>
+          <p>
+            Tu presencia es mi mejor regalo, pero si deseas obsequiarme algo podés
+            hacerlo de la siguiente forma:
+          </p>
+        </div>
+      </section>
+
+      <section class="info-card confirm-card">
+        <a class="icon-button" href="https://wa.me/598971825422?text=Confirmo%20Asistencia" target="_blank" rel="noreferrer noopener" aria-label="Confirmar asistencia por WhatsApp">
+          <div class="icon-box small">
+            <img src="img/correo.png" alt="Confirmación" />
+          </div>
+        </a>
+        <div>
+          <p>
+            Acompañarme en esta noche tan especial hará de este momento un recuerdo
+            inolvidable, por favor confirma tu asistencia antes del 15.08.
+          </p>
+        </div>
+      </section>
+
+      <div class="modal" id="giftModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button class="modal-close" id="closeModal" type="button" aria-label="Cerrar modal">×</button>
+          <h3 id="modalTitle">Datos para regalo</h3>
+          <p>Alias 4586935 César Duarte</p>
+          <p>Alias 0975957667 Ana Colmán</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const EVENT_DATE = '2026-09-18T18:30:00';
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      function formatNumber(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const eventDate = new Date(EVENT_DATE);
+        const now = new Date();
+        const diff = eventDate.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          daysEl.textContent = hoursEl.textContent = minutesEl.textContent = secondsEl.textContent = '00';
+          return;
+        }
+
+        const seconds = Math.floor((diff / 1000) % 60);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        daysEl.textContent = formatNumber(days);
+        hoursEl.textContent = formatNumber(hours);
+        minutesEl.textContent = formatNumber(minutes);
+        secondsEl.textContent = formatNumber(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const giftButton = document.getElementById('giftButton');
+      const giftModal = document.getElementById('giftModal');
+      const closeModal = document.getElementById('closeModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+
+      function openModal() {
+        giftModal.classList.add('open');
+        giftModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeGiftModal() {
+        giftModal.classList.remove('open');
+        giftModal.setAttribute('aria-hidden', 'true');
+      }
+
+      giftButton.addEventListener('click', openModal);
+      closeModal.addEventListener('click', closeGiftModal);
+      modalBackdrop.addEventListener('click', closeGiftModal);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && giftModal.classList.contains('open')) {
+          closeGiftModal();
+        }
+      });
+    </script>
+  </body>
+</html>
