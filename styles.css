@@ -13,9 +13,7 @@ body {
 
 body {
   background-image: url('img/fondo.jpg');
-  background-size: cover;
   background-position: top center;
-  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
@@ -70,6 +68,13 @@ h1 {
   gap: 14px;
   width: min(100%, 540px);
   margin: 0 auto 34px;
+}
+
+@media (max-width: 720px) {
+  .countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
 }
 
 .countdown-box {
@@ -148,7 +153,7 @@ h1 {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 28px;
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(1px);
 }
 
 .event-card::before,
@@ -205,15 +210,15 @@ h1 {
 
 .event-title {
   margin: 0;
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.95rem;
+  font-size: 1.5rem;
   color: #ffffff;
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.08);
 }
 
 .event-subtitle {
   margin: 12px 0 18px;
-  font-size: 1rem;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
   line-height: 1.8;
   color: #ffffff;
   max-width: 420px;
@@ -241,7 +246,6 @@ h1 {
   line-height: 1;
 }
 
-.ubi,
 .dress-code {
   margin: 0;
   font-size: 0.95rem;
@@ -251,9 +255,10 @@ h1 {
 .gift-card,
 .confirm-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
   padding: 24px 20px;
   width: min(100%, 440px);
 }
@@ -268,9 +273,14 @@ h1 {
   cursor: pointer;
 }
 
+.icon-button .icon-box {
+  border: none;
+  background: transparent;
+}
+
 .icon-button:hover .icon-box,
 .icon-button:focus .icon-box {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32);
+  box-shadow: none;
 }
 
 .gift-card p,
