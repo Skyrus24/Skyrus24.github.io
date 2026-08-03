@@ -203,6 +203,34 @@
           closeGiftModal();
         }
       });
+
+      const revealElements = document.querySelectorAll('.invitation > *:not(.overlay):not(.modal)');
+      revealElements.forEach((element, index) => {
+        element.classList.add('reveal');
+        if (index % 2 === 0) {
+          element.classList.add('from-left');
+        } else {
+          element.classList.add('from-right');
+        }
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -10% 0px',
+          threshold: 0.15,
+        }
+      );
+
+      revealElements.forEach((element) => revealObserver.observe(element));
     </script>
   </body>
 </html>

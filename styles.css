@@ -34,10 +34,21 @@ body {
 .invitation > *:not(.overlay):not(.modal) {
   position: relative;
   z-index: 1;
+}
+
+.reveal {
   opacity: 0;
-  transform: translateY(16px);
-  animation: fadeInUp 0.9s ease-out forwards;
-  animation-delay: 0.12s;
+  transform: translateX(-24px);
+  transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+}
+
+.reveal.from-right {
+  transform: translateX(24px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .overlay {
@@ -425,5 +436,12 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    transform: none;
   }
 }
