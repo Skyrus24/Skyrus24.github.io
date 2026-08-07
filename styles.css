@@ -181,8 +181,8 @@ h1 {
 }
 
 .icon-box {
-  width: 76px;
-  height: 76px;
+  width: 86px;
+  height: 86px;
   border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   display: grid;
@@ -192,13 +192,27 @@ h1 {
 }
 
 .icon-box.small {
+  width: 74px;
+  height: 74px;
+}
+
+.icon-box img {
+  width: 48px;
+  height: auto;
+}
+
+.icon-button .icon-box {
+  width: 76px;
+  height: 76px;
+}
+
+.icon-button .icon-box.small {
   width: 64px;
   height: 64px;
 }
 
-.icon-box img {
+.icon-button .icon-box img {
   width: 38px;
-  height: auto;
   filter: invert(1) brightness(2);
 }
 
@@ -303,6 +317,30 @@ h1 {
 .icon-button:hover .icon-box,
 .icon-button:focus .icon-box {
   box-shadow: none;
+}
+
+.confirm-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.confirm-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.confirm-option:hover,
+.confirm-option:focus {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .gift-card p,

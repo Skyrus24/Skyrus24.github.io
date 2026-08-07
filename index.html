@@ -126,11 +126,11 @@
             inolvidable, por favor confirma tu asistencia antes del 15.08.
           </p>
         </div>
-        <a class="icon-button" href="https://wa.me/595971825422?text=Confirmo%20Asistencia" target="_blank" rel="noreferrer noopener" aria-label="Confirmar asistencia por WhatsApp">
+        <button class="icon-button" id="confirmButton" type="button" aria-label="Abrir opciones de confirmación">
           <div class="icon-box small">
             <img src="img/correo.png" alt="Confirmación" />
           </div>
-        </a>
+        </button>
       </section>
 
       <div class="modal" id="giftModal" aria-hidden="true">
@@ -141,6 +141,18 @@
           <p>Alias 4586935 César Duarte</p>
           <p>Alias 0975957667 Ana Colmán</p>
         </div>
+      </div>
+
+      <div class="modal" id="confirmModal" aria-hidden="true">
+        <div class="modal-backdrop" id="confirmBackdrop"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+          <button class="modal-close" id="closeConfirm" type="button" aria-label="Cerrar modal">×</button>
+          <h3 id="confirmModalTitle">Confirmar asistencia</h3>
+          <p>Elige con quién deseas confirmar tu asistencia:</p>
+          <div class="confirm-actions">
+            <a class="confirm-option" href="https://wa.me/595971825422?text=Confirmo%20Asistencia" target="_blank" rel="noreferrer noopener">Confirmar con el padre</a>
+            <a class="confirm-option" href="https://wa.me/595975957667?text=Confirmo%20Asistencia" target="_blank" rel="noreferrer noopener">Confirmar con la madre</a>
+          </div>
       </div>
     </div>
 
@@ -198,9 +210,33 @@
       giftButton.addEventListener('click', openModal);
       closeModal.addEventListener('click', closeGiftModal);
       modalBackdrop.addEventListener('click', closeGiftModal);
+
+      const confirmButton = document.getElementById('confirmButton');
+      const confirmModal = document.getElementById('confirmModal');
+      const closeConfirm = document.getElementById('closeConfirm');
+      const confirmBackdrop = document.getElementById('confirmBackdrop');
+
+      function openConfirmModal() {
+        confirmModal.classList.add('open');
+        confirmModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove('open');
+        confirmModal.setAttribute('aria-hidden', 'true');
+      }
+
+      confirmButton.addEventListener('click', openConfirmModal);
+      closeConfirm.addEventListener('click', closeConfirmModal);
+      confirmBackdrop.addEventListener('click', closeConfirmModal);
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && giftModal.classList.contains('open')) {
-          closeGiftModal();
+        if (event.key === 'Escape') {
+          if (giftModal.classList.contains('open')) {
+            closeGiftModal();
+          }
+          if (confirmModal.classList.contains('open')) {
+            closeConfirmModal();
+          }
         }
       });
 
